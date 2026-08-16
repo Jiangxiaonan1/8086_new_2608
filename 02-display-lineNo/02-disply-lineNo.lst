@@ -1,0 +1,46 @@
+     1 00000000 B800B8                  mov ax,0xb800
+     2 00000003 8EC0                    mov es,ax
+     3                                  
+     4 00000005 26C60600004C            mov byte [es:0x00], 'L'
+     5 0000000B 26C606010070            mov byte [es:0x01], 0x70
+     6 00000011 26C606020041            mov byte [es:0x02], 'A'
+     7 00000017 26C606030070            mov byte [es:0x03], 0x70
+     8 0000001D 26C606040042            mov byte [es:0x04], 'B'
+     9 00000023 26C606050070            mov byte [es:0x05], 0x70
+    10 00000029 26C606060045            mov byte [es:0x06], 'E'
+    11 0000002F 26C606070070            mov byte [es:0x07], 0x70
+    12 00000035 26C60608004C            mov byte [es:0x08], 'L'
+    13 0000003B 26C606090070            mov byte [es:0x09], 0x70
+    14                                  
+    15                                  ;在屏幕上显示标号的汇编地址（段内偏移）
+    16 00000041 B8[8E00]                mov ax,number
+    17 00000044 B30A                    mov bl,10
+    18 00000046 F6F3                    div bl
+    19 00000048 80C430                  add ah,0x30
+    20 0000004B 2688260A00              mov byte [es:0x0a],ah
+    21 00000050 26C6060B0070            mov byte [es:0x0b],0x70
+    22                                  
+    23 00000056 B400                    mov ah,0
+    24 00000058 F6F3                    div bl
+    25 0000005A 80C430                  add ah,0x30
+    26 0000005D 2688260C00              mov byte [es:0x0c],ah
+    27 00000062 26C6060D0070            mov byte [es:0x0d],0x70
+    28                                  
+    29 00000068 B400                    mov ah,0
+    30 0000006A F6F3                    div bl
+    31 0000006C 80C430                  add ah,0x30
+    32 0000006F 2688260E00              mov byte [es:0x0e],ah
+    33 00000074 26C6060F0070            mov byte [es:0x0f],0x70
+    34                                  
+    35 0000007A B400                    mov ah,0
+    36 0000007C F6F3                    div bl
+    37 0000007E 80C430                  add ah,0x30
+    38 00000081 2688261000              mov byte [es:0x10],ah
+    39 00000086 26C606110070            mov byte [es:0x11],0x70
+    40                                  
+    41 0000008C EBFE                    jmp $
+    42                                  
+    43 0000008E 00000000                number db 0,0,0,0
+    44                                  
+    45 00000092 00<rep 16Ch>              times 510-($-$$) db 0
+    46 000001FE 55AA                                       db 0x55,0xaa
