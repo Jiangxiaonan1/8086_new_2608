@@ -1,0 +1,53 @@
+     1 00000000 B800B8                  mov ax,0xb800
+     2 00000003 8EC0                    mov es,ax
+     3                                  
+     4 00000005 26C60600004C            mov byte [es:0x00],'L'
+     5 0000000B 26C606010070            mov byte [es:0x01],0x70
+     6 00000011 26C606020041            mov byte [es:0x02],'A'
+     7 00000017 26C606030070            mov byte [es:0x03],0x70
+     8 0000001D 26C606040042            mov byte [es:0x04],'B'
+     9 00000023 26C606050070            mov byte [es:0x05],0x70
+    10 00000029 26C606060045            mov byte [es:0x06],'E'
+    11 0000002F 26C606070070            mov byte [es:0x07],0x70
+    12 00000035 26C60608004C            mov byte [es:0x08],'L'
+    13 0000003B 26C606090070            mov byte [es:0x09],0x70
+    14 00000041 26C6060A003A            mov byte [es:0x0a],':'
+    15 00000047 26C6060B0070            mov byte [es:0x0b],0x70
+    16                                  
+    17 0000004D B8[AE00]                mov ax,number
+    18 00000050 B30A                    mov bl,10
+    19 00000052 F6F3                    div bl
+    20 00000054 2E8826[AE7C]            mov [cs:0x7c00+number+0x00],ah
+    21                                  
+    22 00000059 B400                    mov ah,0
+    23 0000005B F6F3                    div bl
+    24 0000005D 2E8826[AF7C]            mov [cs:0x7c00+number+0x01],ah
+    25                                  
+    26 00000062 B400                    mov ah,0
+    27 00000064 F6F3                    div bl
+    28 00000066 2E8826[B07C]            mov [cs:0x7c00+number+0x02],ah
+    29                                  
+    30 0000006B B400                    mov ah,0
+    31 0000006D F6F3                    div bl
+    32 0000006F 2E8826[B17C]            mov [cs:0x7c00+number+0x03],ah
+    33                                  
+    34 00000074 2EA0[B17C]              mov al,[cs:0x7c00+number+0x03]
+    35 00000078 26A20C00                mov byte [es:0x0c],al
+    36 0000007C 26C6060D0070            mov byte [es:0x0d],0x70
+    37 00000082 2EA0[B07C]              mov al,[cs:0x7c00+number+0x02]
+    38 00000086 26A20E00                mov byte [es:0x0e],al
+    39 0000008A 26C6060F0070            mov byte [es:0x0f],0x70
+    40 00000090 2EA0[AF7C]              mov al,[cs:0x7c00+number+0x01]
+    41 00000094 26A21000                mov byte [es:0x10],al
+    42 00000098 26C606110070            mov byte [es:0x11],0x70
+    43 0000009E 2EA0[AE7C]              mov al,[cs:0x7c00+number+0x00]
+    44 000000A2 26A21200                mov byte [es:0x12],al
+    45 000000A6 26C606130070            mov byte [es:0x13],0x70
+    46                                  
+    47                                  
+    48 000000AC EBFE                    jmp $
+    49                                  
+    50 000000AE 00000000                number db 0,0,0,0
+    51                                  
+    52 000000B2 00<rep 14Ch>            times (510-$+$$) db 0
+    53 000001FE 55AA                    db 0x55, 0xaa
