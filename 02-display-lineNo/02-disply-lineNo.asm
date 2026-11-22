@@ -1,3 +1,4 @@
+section code 
 mov ax,0xb800
 mov es,ax
 
